@@ -178,7 +178,9 @@ void Update()
 Update()メソッドはスクリプトがアクティブになっているとき、毎フレーム実行されます。
 このスクリプトでは、何も処理を記述していません。<br><br>
 これでゲームを開始するとボールが動くようになりました。実際にゲームを開始して、ボールが動くのを確認してみましょう。
-<video src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/1771a2ce-8b42-4b1c-a525-0f350ecc5baa" controls="true" width="600"></video>
+
+https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/b463eaea-3bf3-4a18-a217-4f172c87e251
+
 
 
 # バーの作成
