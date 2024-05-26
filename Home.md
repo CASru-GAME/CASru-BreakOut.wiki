@@ -1,0 +1,191 @@
+* * * 
+この記事では、CASるゲーム班に新しく入った人に簡単なゲーム制作を体験してもらうために、ブロック崩しの作り方を解説します
+簡単に制作できるゲームなので、初心者でも問題なくゲームを制作できると思います。<br>
+わからないことがあれば気軽に質問してください。<br><br>
+全n回に分けて解説していきます。今回は壁、ボールとバーの挙動を実装していきます。
+
+# 新規プロジェクトの作成方法
+Unityの新規プロジェクトを作成する前に、Unityのバージョンを確認してください。今回、使用するバージョンは2022.3.6f1です。多少バージョンが違っていても問題ないとは思いますが、一応このバージョンに合わせてください。<br><br>
+それでは、Unityの新規プロジェクトを作成していきます。まず、新しいプロジェクトと書かれたボタンをクリックしてください。<br><br>
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/49829f1e-8beb-4e9d-a555-f2764fcfaa28" width="800">
+
+テンプレートは、一番上の2D(Built-ln Render Pipeline)を選択してください。プロジェクト名、保存先は自分が好きなようにしてください。<br>
+ここでは、プロジェクト名はBreakoutとします。<br><br>
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/e291927b-d88c-45f9-9aef-55bcf8e61044" width="700">
+
+# ウィンドウのレイアウト、解像度
+UnityEditorには、プロジェクトウィンドウ、シーンビュー、ヒエラルキーウィンドウ、インスペクターウィンドウ、ゲームビュー、ツールバーという7つのウィンドウがあります。これらのウィンドウのレイアウトは各自使いやすいようにしておきましょう。<br><br>
+次に、ゲームビューの解像度はFull HD(1920×1080)を選択してください。<br><br>
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/0977328d-aada-456a-b184-149ce543010d" width="500">
+
+# カメラの設定
+本格的にゲームを作成するまえに、カメラの設定を行います。TransformコンポーネントのPositonで位置、CameraコンポーネントのSizeで表示範囲を調整できますが、今回は変更する必要はありません。<br>
+<p>
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/988f7d7c-ba4e-40d8-9b43-31ab79a8179b" width="500">
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/472e1d9f-918a-4838-9033-ec3e2914ba5c" width="500">
+</p>
+CameraコンポーネントのBackgroundのColorを変更することで、背景の色を変更できます。最初は紫色になっていますが、黒色に変更してみましょう。色はRGBで表現されるので、黒色にするためにこれらの項目を全部0にしてください。
+
+# 壁の作成
+壁を作成していきましょう。<br><br>
+ヒエラルキーウィンドウで右クリックして、「2D Object → Sprites → Square」と選択して四角のオブジェクトを3つ作成します。
+これらのオブジェクトの名前はそれぞれ、「Top_Wall」「Right_Wall」「Left_Wall」にします。<br><br>
+次にこれらのオブジェクトのサイズと位置をTransformコンポーネントから調整します。<br>
+
+　**上の壁のScaleは(9.5, 0.4, 1)**<br>
+　**左右の壁のScaleは(0.4, 10.5, 1)**<br>
+
+位置は以下の表の通り
+| 名前 | x | y | z |
+| :--: | :--: | :--: | :--: |
+| Top_Wall | 0 | 4.6 | 0 |
+| Right_Wall | 4.55 | -0.5 | 0 |
+| Left_Wall | -4.55 | -0.5 | 0 |
+<br>
+これで、壁が作成できました。<br>
+(Sprite RendererコンポーネントのSpriteに画像を設定することで見た目を変えることができます。今回は画像を用意していないので、デフォルトのままです。)<br><br>
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/028f42c1-e9e9-47ed-992f-8b9e6131867a" width = 800><br>
+
+## 当たり判定
+このままでは、当たり判定がなく、見かけだけのハリボテです。なので、当たり判定をつけるために壁のオブジェクトにBox Collider 2Dコンポーネントをアタッチします<br>コンポーネントはオブジェクトを選択して、インスペクター下部のAdd Componentから追加できます。<br><br>
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/5610102c-7982-4c9c-a7ee-cf79d47c951e" width = 250>
+
+# ボールの作成
+「2D Object → Sprites → Cicle」から、オブジェクトを作成して、名前は「Ball」、色は好きな色にしておきましょう。<br>
+TransformコンポーネントのPositionを(0, -2.5,0)、Scaleを(0.3, 0.3, 1)にしてください。<br><br>
+「Ball」にも壁と同じように当たり判定をつける必要があります。<br>
+壁にはBox Collider 2Dをつけましたが、ボールは円形なので、Circle Collider 2Dをアタッチします。(Colliderをつけるときは、オブジェクトに合った形状のコライダーを選択するように注意しましょう。)<br>
+
+## 物理演算の設定
+ボールは壁、ブロック、バーと接触して跳ね返る必要があり、こういった挙動は物理演算によって実装できます。<br>
+そこで、「ball」にRigidbody 2Dコンポーネントをアタッチします。<br><br>
+Rigidbodyでは、質量(mass)、空気抵抗(Linear Drag、Angular Drag)、重力の大きさ(Gravity Scale)。制約条件(Constraints)などが設定できます。<br>
+ここでは、空気抵抗、重力は必要ないので、それぞれの項目を0にしておきます。また、質量、制約条件は変更しないでください。<br><br>
+これだけでは壁に接触した際うまく跳ね返らないので、プロジェクトウィンドウで右クリックして「Create → 2D → Physics Material 2D」と選択します。<br>
+作成したPhysics Material 2Dの名前は、「Ball_Physics_Material」とします。<br><br>
+Physics Material 2Dは、摩擦(Friction)、反発係数(Bounciness)を設定できます。今回は、摩擦は必要ないので、Frictionは0、Bouncinessを１にしてください。<br><br>
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/75da25a4-b5dd-47f6-86af-e199d000b41d" width = 400><br><br>
+そして、これをRigidbodyコンポーネントのMaterialにドラッグ＆ドロップします。<br><br>
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/8d9e0b7c-abcd-4eb2-b2a4-e09a65daed16f" width = 750><br><br>
+
+## ボールを動かしてみる
+ボールを動かすためにスクリプトを書いてみましょう。<br><br>
+スクリプトは、プロジェクトウィンドウを右クリックして、「Create → C# Sciript」を選択して作成できます。<br>
+作成したスクリプトの名前は「Ball_Controller」とします。<br><br>
+スクリプトはファイルにまとめておくと保管しやすくなります。<br>
+プロジェクトウィンドウで右クリックして、「Create → Folder」でフォルダーを作成して、作成したスクリプトをドラッグ＆ドロップして、中に入れておきましょう。<br><br>
+そして、作成したスクリプトをダブルクリックして、コードエディタ上で開きましょう。（まだコードエディタを導入していない人は、「VisualStudio」、「VisualStudio Code」などを導入しましょう。）<br><br>
+スクリプトを開いたら以下のコードを書いてください。
+```
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Ball_Controller : MonoBehaviour
+{   
+    Vector2 speed = Vector2 new (5f,5f); //ボールの初速度
+    Rigidbody2D rb;
+    
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        rb.velocity = speed
+    }
+  
+    void Update()
+    {
+
+    }
+}
+```
+このスクリプトを「Ball」にドラッグ＆ドロップしてアタッチしましょう。<br><br>
+<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/dd272757-e1e7-450f-8d80-e21c13a0a70e" width = 700>
+<br><br>
+このスクリプトについて解説していきます。
+### 冒頭部分
+```
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+```
+まず、一番上のこれは、名前空間内に書かれたプログラムの機能を使用することを宣言しています。<br>
+名前空間は、フォルダのようなものであり、以下のような階層構造になっています。
+```
+namespace Breakout
+{
+    namespace Ball
+    {
+        class Controller
+        {
+　　　　　 
+        }  
+    } 
+}
+```
+また、同じ名前のクラスを定義することはできないため、エラーの原因となるのですが名前空間を使うことで避けることができます。(より詳しく名前空間に関して知りたい人は各自で調べてみてください)<br>
+
+```
+public class Ball_Controller : MonoBehaviour
+```
+ここでは、クラス名を定義しています。Ball_Controllerがクラス名となっていて、:の後ろが継承しているクラス名です。<br>
+継承とは、クラス内の変数、メソッドなどを共有するための機能であり、MonoBehaviourというクラスが継承されていることがわかると思います。
+現状では、MonoBehaviourというクラスがどういったものであるかを理解せず、スクリプトを書くときはMonoBehaviourを継承させておけばいいという認識で大丈夫です。
+
+### 変数
+```
+Vector2 speed = Vector2 new (5f,5f); //ボールの初速度
+Rigidbody2D rb;
+```
+変数の宣言を行っています。基本的に変数は```<型名> <変数名> = <初期値>```のように宣言します。<br>
+ここで、使用しているVector2、Rigidbody2Dという型を簡単に説明していきます。<br><br>
+Vector2は、float型のメンバ変数x、yを成分とする二次元ベクトルを扱うクラスです。<br>クラスであるため、インスタンス化する必要があるので、new Vector2(5f,5f)としてインスタンス化をしています。<br>
+インスタンス化する際には、引数を渡すことができるので、(5f,5f)とメンバ変数x,yに値を渡しています。<br><br>
+Rigidbody2Dは、Rigidbody2Dコンポーネントを格納することができる型です。<br><br>
+これら二つ以外にもよく使う型を表にまとめておきます。
+| 型名 | 扱うデータの種類 |
+| ---- | ---------------|
+| int | 整数を扱う　整数型|
+| float | 単精度浮動小数点数を扱う　小数型　<br> 数字の後にfをつける(1.5f)|
+| bool | true,falseの2つ値のうちどちらか1つを持つ  論理型|
+| char | 一つの文字を扱う　文字型 |
+| string | 複数の文字を扱う　文字列型 |
+|GameObject| Unityにおけるゲームオブジェクトを扱う型 <br> ゲームオブジェクトが持つコンポーネントなどにアクセスすることができる|
+
+「//」についても解説しておきます。これはコメントアウトといい、この後に書かれているものはプログラムから無視されます。プログラム中の変数、メソッドがどういったものであるかを説明するために使います。一人でゲーム制作を行うときは、使う必要はありませんが、複数人で作るときは、自分のプログラムをほかの人が見てもわかるようにコメントを書くようにしましょう。
+
+### Start()
+```
+void Start()
+{
+rb = GetComponent<Rigidbody2D>();
+rb.velocity = speed;
+}
+```
+Start()メソッドは開始直度に一度だけ実行されます。<br><br>
+GetComponetはコンポーネントを取得するための関数です。オブジェクト名.GetComponet<コンポーネント名>()で指定したオブジェクトのコンポーネントを取得できます。
+このスクリプトでは、Rigidbody2Dコンポーネントを取得して、「rb」に代入しています。<br><br>
+velocityはオブジェクトの速度をVector2型で保持しています。このvelocityに「speed」を代入して、「Ball」に初速度(5,5)を与えて斜め45°に飛んでいくようにしています。
+
+### Upadate()
+```
+void Update()
+{
+
+}
+```
+Update()メソッドはスクリプトがアクティブになっているとき、毎フレーム実行されます。
+このスクリプトでは、何も処理を記述していません。<br><br>
+これでゲームを開始するとボールが動くようになりました。
+
+# バーの作成
+ボールが動くようになったので、そのボールを打ち返すためのバーを作成していきましょう。「Squre」を作成して、名前は「Bar」、色は好きな色にしておいてください。<br>
+Positionを(0,-3,0)、Scaleを(1.7,0.3,1)としておいてください。
+<br><br>
+## 物理演算の設定
+プレイヤーが自由に動かせて、ボールが当たったら跳ね返るようにしたいので、Box Collider 2D、Rigidbody2Dコンポーネントをアタッチしておいてください。
+
+
+
+
+
+
