@@ -7,22 +7,23 @@
 # 新規プロジェクトの作成方法
 Unityの新規プロジェクトを作成する前に、Unityのバージョンを確認してください。今回、使用するバージョンは2022.3.6f1です。多少バージョンが違っていても問題ないとは思いますが、一応このバージョンに合わせてください。<br><br>
 それでは、Unityの新規プロジェクトを作成していきます。まず、新しいプロジェクトと書かれたボタンをクリックしてください。<br><br>
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/49829f1e-8beb-4e9d-a555-f2764fcfaa28" width="800">
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/711720f7-97a7-46d9-9ca8-d755a571757d" width="800">
 
 テンプレートは、一番上の2D(Built-ln Render Pipeline)を選択してください。プロジェクト名、保存先は自分が好きなようにしてください。<br>
 ここでは、プロジェクト名はBreakoutとします。<br><br>
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/e291927b-d88c-45f9-9aef-55bcf8e61044" width="700">
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/d27f0413-7464-40be-acb1-5cc778fdd961" width="700">
+
 
 # ウィンドウのレイアウト、解像度
 UnityEditorには、プロジェクトウィンドウ、シーンビュー、ヒエラルキーウィンドウ、インスペクターウィンドウ、ゲームビュー、ツールバーという7つのウィンドウがあります。これらのウィンドウのレイアウトは各自使いやすいようにしておきましょう。<br><br>
 次に、ゲームビューの解像度はFull HD(1920×1080)を選択してください。<br><br>
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/0977328d-aada-456a-b184-149ce543010d" width="500">
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/6eddab62-bca9-4dad-826f-c31f67f93fe6" width="500">
 
 # カメラの設定
 本格的にゲームを作成するまえに、カメラの設定を行います。TransformコンポーネントのPositonで位置、CameraコンポーネントのSizeで表示範囲を調整できますが、今回は変更する必要はありません。<br>
 <p>
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/988f7d7c-ba4e-40d8-9b43-31ab79a8179b" width="500">
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/472e1d9f-918a-4838-9033-ec3e2914ba5c" width="500">
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/332b1ea3-00d4-47f9-98d7-5df8f04e03c9" width="500">
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/0964d742-2d56-44a5-ac45-01bbb3f8e12f" width="500">
 </p>
 CameraコンポーネントのBackgroundのColorを変更することで、背景の色を変更できます。最初は紫色になっていますが、黒色に変更してみましょう。色はRGBで表現されるので、黒色にするためにこれらの項目を全部0にしてください。
 
@@ -44,11 +45,11 @@ CameraコンポーネントのBackgroundのColorを変更することで、背�
 <br>
 これで、壁が作成できました。<br>
 (Sprite RendererコンポーネントのSpriteに画像を設定することで見た目を変えることができます。今回は画像を用意していないので、デフォルトのままです。)<br><br>
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/028f42c1-e9e9-47ed-992f-8b9e6131867a" width = 800><br>
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/8721bc76-ae3a-4404-8f24-64d145e719dd" width = 800><br>
 
 ## 当たり判定
 このままでは、当たり判定がなく、見かけだけのハリボテです。なので、当たり判定をつけるために壁のオブジェクトにBox Collider 2Dコンポーネントをアタッチします<br>コンポーネントはオブジェクトを選択して、インスペクター下部のAdd Componentから追加できます。<br><br>
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/5610102c-7982-4c9c-a7ee-cf79d47c951e" width = 250>
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/891eda18-cda1-44b1-a285-2712fd419307" width = 250>
 
 # ボールの作成
 「2D Object → Sprites → Cicle」から、オブジェクトを作成して、名前は「Ball」、色は好きな色にしておきましょう。<br>
@@ -64,9 +65,9 @@ Rigidbodyでは、質量(mass)、空気抵抗(Linear Drag、Angular Drag)、重�
 これだけでは壁に接触した際うまく跳ね返らないので、プロジェクトウィンドウで右クリックして「Create → 2D → Physics Material 2D」と選択します。<br>
 作成したPhysics Material 2Dの名前は、「Ball_Physics_Material」とします。<br><br>
 Physics Material 2Dは、摩擦(Friction)、反発係数(Bounciness)を設定できます。今回は、摩擦は必要ないので、Frictionは0、Bouncinessを１にしてください。<br><br>
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/75da25a4-b5dd-47f6-86af-e199d000b41d" width = 400><br><br>
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/122c624f-5e78-470c-8a54-78d3438f5567" width = 400><br><br>
 そして、これをRigidbodyコンポーネントのMaterialにドラッグ＆ドロップします。<br><br>
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/8d9e0b7c-abcd-4eb2-b2a4-e09a65daed16f" width = 750><br><br>
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/76415cce-6fe4-41c1-9164-28043a541c34" width = 750><br><br>
 
 ## ボールを動かしてみる
 ボールを動かすためにスクリプトを書いてみましょう。<br><br>
@@ -99,8 +100,9 @@ public class Ball_Controller : MonoBehaviour
 }
 ```
 このスクリプトを「Ball」にドラッグ＆ドロップしてアタッチしましょう。<br><br>
-<img src="https://github.com/ryuukitomi/CASru-Breakout/assets/139540839/dd272757-e1e7-450f-8d80-e21c13a0a70e" width = 700>
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/db05ed6a-dc40-4b71-a671-887d84731c4a" width = 700>
 <br><br>
+
 このスクリプトについて解説していきます。
 ### 冒頭部分
 ```
