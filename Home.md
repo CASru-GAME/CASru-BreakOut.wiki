@@ -213,7 +213,7 @@ https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/168faec1-c300-42bd
 <img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/525023ca-8e96-43b1-ad48-6f55b1e89b48" width = 350>
 
 ## バーを操作できるようにする
-スクリプトを作成して、バーを左右に移動できるようにします。Bar_Controllerスクリプトを作成して、アタッチしたら、以下のコードを書いてください。
+スクリプトを作成して、バーを左右に移動できるようにしましょう。Bar_Controllerスクリプトを作成して、アタッチしたら、以下のコードを書いてください。
 
 
 
