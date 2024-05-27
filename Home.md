@@ -84,13 +84,13 @@ using UnityEngine;
 
 public class Ball_Controller : MonoBehaviour
 {   
-    Vector2 speed = Vector2 new (5f,5f); //ボールの初速度
+    Vector2 speed = new Vector2 (5f,5f); //ボールの初速度
     Rigidbody2D rb;
     
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        rb.velocity = speed
+        rb.velocity = speed;
     }
   
     void Update()
@@ -135,7 +135,7 @@ public class Ball_Controller : MonoBehaviour
 
 ### 変数
 ```
-Vector2 speed = Vector2 new (5f,5f); //ボールの初速度
+Vector2 speed = new Vector2 (5f,5f); //ボールの初速度
 Rigidbody2D rb;
 ```
 変数の宣言を行っています。基本的に変数は```<型名> <変数名> = <初期値>```のように宣言します。<br>
