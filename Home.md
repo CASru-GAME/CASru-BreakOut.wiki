@@ -210,7 +210,7 @@ https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/168faec1-c300-42bd
 
 こうなってしまうのは、バーの質量がボールの質量と同じであるためです。バーの質量が小さいため、ボールとの衝突で受ける力によって横に移動してしまいます。また、ボールに与える力は小さく、ボールがうまく跳ね返らなくなります。<br>
 これを改善するために、Massの値を100にして、バーの質量を大きくしておきましょう。<br><br>
-<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/525023ca-8e96-43b1-ad48-6f55b1e89b48" width = 500>
+<img src="https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/525023ca-8e96-43b1-ad48-6f55b1e89b48" width = 350>
 
 ## バーを操作できるようにする
 スクリプトを作成して、バーを左右に移動できるようにします。Bar_Controllerスクリプトを作成して、アタッチしたら、以下のコードを書いてください。
