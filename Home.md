@@ -57,10 +57,10 @@ TransformコンポーネントのPositionを(0, -2.5,0)、Scaleを(0.3, 0.3, 1)�
 「Ball」にも壁と同じように当たり判定をつける必要があります。<br>
 壁にはBox Collider 2Dをつけましたが、ボールは円形なので、Circle Collider 2Dをアタッチします。(Colliderをつけるときは、オブジェクトに合った形状のコライダーを選択するように注意しましょう。)<br>
 
-## 物理演算の設定
+## Rigidbodyの設定
 ボールは壁、ブロック、バーと接触して跳ね返る必要があり、こういった挙動は物理演算によって実装できます。<br>
 そこで、「ball」にRigidbody 2Dコンポーネントをアタッチします。<br><br>
-Rigidbodyでは、質量(mass)、空気抵抗(Linear Drag、Angular Drag)、重力の大きさ(Gravity Scale)。制約条件(Constraints)などが設定できます。<br>
+Rigidbodyでは、mass(質量)、Linear Drag、Angular Drag(空気抵抗)、Gravity Scale(重力の大きさ)。Constraints(制約条件)などが設定できます。<br>
 ここでは、空気抵抗、重力は必要ないので、それぞれの項目を0にしておきます。また、質量、制約条件は変更しないでください。<br><br>
 これだけでは壁に接触した際うまく跳ね返らないので、プロジェクトウィンドウで右クリックして「Create → 2D → Physics Material 2D」と選択します。<br>
 作成したPhysics Material 2Dの名前は、「Ball_Physics_Material」とします。<br><br>
@@ -182,11 +182,34 @@ Update()メソッドはスクリプトがアクティブになっているとき
 https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/b463eaea-3bf3-4a18-a217-4f172c87e251
 
 # バーの作成
-ボールが動くようになったので、そのボールを打ち返すためのバーを作成していきましょう。<br>
-「Square」を作成して、名前は「Bar」、色は好きな色にして、TransformコンポーネントはPositionを(0,-3,0)、Scaleを(1.7,0.3,1)に設定しておいてください。
+ボールが動くようになったので、そのボールを跳ね返させるためのバーを作成していきましょう。<br>
+「Square」を作成して、名前は「Bar」、色は好きな色にして、TransformコンポーネントはPositionを(0,-3,0)、Scaleを(1.7,0.3,1)に設定しておいてください。<br>
+バーが壁、ボールと接触できるようにBox Collider2Dをアタッチして当たり判定をつけましょう。
 <br><br>
-このバーに、Box Collider2D、Rigidbody2Dコンポーネントをアタッチして、物理演算を設定していきましょう。
-ボールと同様に空気抵抗、重力は必要ないので、Linear Drag、Angular Drag、Gravity Scaleの項目を
+また、このバーは動かす必要があるので、Rigidbodyコンポーネントもアタッチして物理演算を実装します。ボールと同様に、空気抵抗、重力の項目をそれぞれ0にしておいてください。<br><br>
+次に、Constraints(制約条件)の設定を行います。Constraintsでは、オブジェクトの座標移動、回転を制限できます。<br>
+ <table>
+    <tr>
+      <td>Freeze Position X</td>
+      <td>X軸方向に移動させない</td>
+    </tr>
+    <tr>
+      <td>Freeze Position Y</td>
+      <td>Y軸方向に移動させない</td>
+    </tr>
+    <tr>
+      <td>Freeze Rotation Z</td>
+      <td>Z軸の回転をさせない</td>
+    </tr>
+ </table> 
+
+Y軸方向の移動、Z軸の回転をなくしたいので、「Bar」オブジェクトのFreeze Position Y、Freeze Rotation Zにチェックをつけてください。<br><br>
+これだと、ボールがバーの端に当たって跳ね返った時、バーが横に移動して、ボールの速度もゆっくりになってしまうはずです。<br>
+
+https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/168faec1-c300-42bd-a8aa-85002a9267db
+
+s
+
 ## バーを操作できるようにする
 
 
