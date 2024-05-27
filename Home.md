@@ -183,9 +183,12 @@ https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/b463eaea-3bf3-4a18
 
 # バーの作成
 ボールが動くようになったので、そのボールを打ち返すためのバーを作成していきましょう。<br>
-「Squre」を作成して、名前は「Bar」、色は好きな色にして、TransformコンポーネントはPositionを(0,-3,0)、Scaleを(1.7,0.3,1)に設定しておいてください。
+「Square」を作成して、名前は「Bar」、色は好きな色にして、TransformコンポーネントはPositionを(0,-3,0)、Scaleを(1.7,0.3,1)に設定しておいてください。
 <br><br>
-。
+このバーに、Box Collider2D、Rigidbody2Dコンポーネントをアタッチして、物理演算を設定していきましょう。
+ボールと同様に空気抵抗、重力は必要ないので、Linear Drag、Angular Drag、Gravity Scaleの項目を
+## バーを操作できるようにする
+
 
 
 
