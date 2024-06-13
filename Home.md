@@ -214,8 +214,62 @@ https://github.com/ryuukitomi/CASru-BreakOut/assets/139540839/168faec1-c300-42bd
 
 ## バーを操作できるようにする
 スクリプトを作成して、バーを左右に移動できるようにしましょう。Bar_Controllerスクリプトを作成して、アタッチしたら、以下のコードを書いてください。
+```
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
+public class Bar_Controller : MonoBehaviour
+{
+    Rigidbody2D rb;
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
 
+    void Update()
+    {
+        if(Input.GetKey(KeyCode.D))
+        {
+            rb.velocity = new Vector2(7f,0f);
+        }
+        else if(Input.GetKey(KeyCode.A))
+        {
+            rb.velocity = new Vector2(-7f,0f);
+        }
+        else
+        {
+            rb.velocity = Vector2.zero;
+        }
+    }
+}
+```
+Start()メソッド内はさっきのスクリプトと同じなので、ここでは、Update()メソッド内の処理を解説していきます。
+```
+if(Input.GetKey(KeyCode.D))
+{
+    rb.velocity = new Vector2(7f,0f);
+}
+```
+if文は()内の条件式がtrueのとき{}内の処理が実行されます。条件式内のInput.GetKey(KeyCode.D)はDキーが押されている間ずっとtrueを返します。<br>
+そして、RigidbodyのvelocityというパラメータにVector2(7f,0f)を代入して、右方向に一定の速度を与えています。<br><br>
+```
+else if(Input.GetKey(KeyCode.A))
+{
+   rb.velocity = new Vector2(-7f,0f);
+}
+else
+{
+   rb.velocity = Vector2.zero;
+}
+```
+else ifは上のifが満たされなかったときに条件式がチェックされ、trueなら処理が実行されます。<br>
+else ifは何個でも連続して使うことができます。<br><br>
+elseは上のif、else ifの条件式がすべて満たされなかったときに実行されます。<br>
+Vector2.zeroは、x,y成分が0の2次元ベクトルです。<br><br>
+これで、バーを動かして、ボールを跳ね返せるようになったので、ブロックを作っていきます。
+
+# ブロックを作る
 
 
 
