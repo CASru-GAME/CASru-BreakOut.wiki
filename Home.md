@@ -244,7 +244,7 @@ public class Bar_Controller : MonoBehaviour
     }
 }
 ```
-Start()メソッド内はさっきのスクリプトと同じなので、ここでは、Update()メソッド内の処理を解説していきます。
+Update()メソッド内の処理を解説していきます。
 ```
 if(Input.GetKey(KeyCode.D))
 {
