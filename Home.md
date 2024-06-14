@@ -251,7 +251,8 @@ if(Input.GetKey(KeyCode.D))
     rb.velocity = new Vector2(7f,0f);
 }
 ```
-if文は()内の条件式がtrueのとき{}内の処理が実行されます。条件式内のInput.GetKey(KeyCode.D)はDキーが押されている間ずっとtrueを返します。<br>
+if文は()内の条件式がtrueのとき、{}内の処理が実行されます。<br>
+この条件式のInput.GetKey(KeyCode.D)はDキーが押されている間ずっとtrueを返します。<br>
 そして、RigidbodyのvelocityというパラメータにVector2(7f,0f)を代入して、右方向に一定の速度を与えています。<br><br>
 ```
 else if(Input.GetKey(KeyCode.A))
@@ -275,7 +276,7 @@ Vector2.zeroは、x、y成分が0の2次元ベクトルです。<br><br>
 
 ## プレハブとは
 プレハブは、オブジェクトのテンプレートのようなもので、簡単にオブジェクトを複製することができます。<br><br>
-では、ヒエラルキーウィンドウの「Block」をプロジェクトウィンドウにドラック＆ドロップして、プレハブを作ってみてください。<br>
+では、ヒエラルキーウィンドウの「Block」をプロジェクトウィンドウにドラック＆ドロップして、プレハブを作ってみてください。<br><br>
 
 
 
