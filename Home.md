@@ -327,7 +327,9 @@ void OnCollisionEnter2D(Collision2D other)
 ```
 OnCollisionEnter2D(Collision2D other)メソッドはコライダーを持つオブジェクトが別のコライダーと接触した際に一度呼ばれます。<br>
 このメソッドが呼ばれたとき、引数に衝突に関する情報(衝突地点、衝突したオブジェクト)を管理するCollision2Dクラスのインスタンスが渡されます。<br><br>
-if文内で
+最初にother.gameobject.CompareTag("Block")で接触したオブジェクトのタグが「Block」がどうかをチェックしています。<br>
+
+
 
 
 
